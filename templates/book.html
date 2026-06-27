@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Your Hostel - Hostel Booking Hub{% endblock %}
+
+{% block content %}
+<div class="page-center">
+    <div class="card-form">
+        <h1 class="card-form-title">Secure Your Hostel Room</h1>
+        <p class="card-form-subtitle">Fill in your information below to submit your booking reservation. We'll secure your room instantly.</p>
+        
+        <form action="{{ url_for('book_hostel') }}" method="POST">
+            <!-- Form Group: Student Name -->
+            <div class="form-group">
+                <label for="student_name" class="form-label">Full Student Name</label>
+                <input 
+                    type="text" 
+                    id="student_name" 
+                    name="student_name" 
+                    class="form-input" 
+                    placeholder="John Doe" 
+                    required 
+                    autocomplete="name"
+                >
+            </div>
+            
+            <!-- Form Row: Mobile & Email -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="mobile_number" class="form-label">Mobile Number</label>
+                    <input 
+                        type="tel" 
+                        id="mobile_number" 
+                        name="mobile_number" 
+                        class="form-input" 
+                        placeholder="+1 (555) 019-2834" 
+                        required 
+                        autocomplete="tel"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="john.doe@university.edu" 
+                        required 
+                        autocomplete="email"
+                    >
+                </div>
+            </div>
+            
+            <!-- Form Group: Check-in Date -->
+            <div class="form-group">
+                <label for="check_in_date" class="form-label">Target Check-in Date</label>
+                <input 
+                    type="date" 
+                    id="check_in_date" 
+                    name="check_in_date" 
+                    class="form-input" 
+                    required
+                >
+            </div>
+            
+            <!-- Form Group: Hostel Selection -->
+            <div class="form-group">
+                <label for="hostel_id" class="form-label">Select Hostel Residence</label>
+                <select id="hostel_id" name="hostel_id" class="form-select" required>
+                    <option value="" disabled {% if not selected_hostel_id %}selected{% endif %}>-- Select a hostel --</option>
+                    {% for hostel in hostels %}
+                        <option 
+                            value="{{ hostel.id }}" 
+                            {% if selected_hostel_id == hostel.id %}selected{% endif %}
+                            {% if hostel.available_rooms <= 0 %}disabled{% endif %}
+                        >
+                            {{ hostel.name }} — {{ hostel.price | currency }} / month 
+                            {% if hostel.available_rooms <= 0 %}
+                                (FULLY BOOKED)
+                            {% else %}
+                                ({{ hostel.available_rooms }} rooms remaining)
+                            {% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <!-- Submission Actions -->
+            <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                <button type="submit" class="btn btn-primary" id="submit-booking-btn">Confirm Reservation</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary" style="text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Autofill date with tomorrow's date by default if empty
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('check_in_date');
+        if (dateInput && !dateInput.value) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const yyyy = tomorrow.getFullYear();
+            let mm = tomorrow.getMonth() + 1;
+            let dd = tomorrow.getDate();
+            
+            if (dd < 10) dd = '0' + dd;
+            if (mm < 10) mm = '0' + mm;
+            
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+            dateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+    });
+</script>
+{% endblock %}

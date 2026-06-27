@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}All Bookings - Hostel Booking Hub{% endblock %}
+
+{% block content %}
+<div class="bookings-section-header">
+    <h1 style="font-size: 2.25rem;">Active Bookings Admin</h1>
+    <span class="bookings-count" id="active-bookings-count">
+        {{ bookings | length }} total reservations
+    </span>
+</div>
+
+{% if bookings %}
+    <div class="table-wrapper">
+        <table class="bookings-table">
+            <thead>
+                <tr>
+                    <th>Ref ID</th>
+                    <th>Student Name</th>
+                    <th>Selected Hostel</th>
+                    <th>Contact Info</th>
+                    <th>Check-in Date</th>
+                    <th>Monthly Price</th>
+                    <th>Booked At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td class="ref-cell">{{ booking.booking_ref }}</td>
+                    <td class="student-name-cell">{{ booking.student_name }}</td>
+                    <td>
+                        <div style="font-weight: 600;">{{ booking.hostel_name }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ booking.location.split(',')[0] }}</div>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.9rem;">{{ booking.email }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ booking.mobile_number }}</div>
+                    </td>
+                    <td class="date-cell">{{ booking.check_in_date }}</td>
+                    <td class="price-cell">{{ booking.price | currency }}</td>
+                    <td class="date-cell">{{ booking.booked_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-bookings-state">
+        <div class="empty-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+            </svg>
+        </div>
+        <h2>No Reservations Yet</h2>
+        <p>There are no hostel room bookings recorded in the system. Get started by booking a room now.</p>
+        <a href="{{ url_for('book_hostel') }}" class="btn btn-primary" style="width: auto; padding: 0.8rem 2rem;">Book a Hostel Room</a>
+    </div>
+{% endif %}
+{% endblock %}

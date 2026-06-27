@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Successful - Hostel Booking Hub{% endblock %}
+
+{% block content %}
+<div class="page-center">
+    <div class="card-form success-card">
+        <!-- Success Icon -->
+        <div class="success-icon-wrapper">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+            </svg>
+        </div>
+        
+        <h1 class="card-form-title" style="color: var(--color-success);">Booking Confirmed!</h1>
+        <p class="card-form-subtitle">Your student accommodation has been reserved. Please keep the reference code below for check-in verification.</p>
+        
+        <!-- Reference Code -->
+        <div class="booking-ref-badge" id="booking-ref-code">
+            {{ booking.booking_ref }}
+        </div>
+        
+        <!-- Receipt Details -->
+        <div class="success-receipt">
+            <div class="receipt-title">Reservation Details</div>
+            
+            <div class="receipt-grid">
+                <div class="receipt-item">
+                    <span class="receipt-label">Student Name</span>
+                    <span class="receipt-value" id="success-student-name">{{ booking.student_name }}</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-label">Hostel Booked</span>
+                    <span class="receipt-value" id="success-hostel-name">{{ booking.hostel_name }}</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-label">Location</span>
+                    <span class="receipt-value" style="font-size: 0.85rem; max-width: 220px; text-align: right; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+                        {{ booking.location }}
+                    </span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-label">Contact Email</span>
+                    <span class="receipt-value">{{ booking.email }}</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-label">Contact Mobile</span>
+                    <span class="receipt-value">{{ booking.mobile_number }}</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-label">Check-in Date</span>
+                    <span class="receipt-value">{{ booking.check_in_date }}</span>
+                </div>
+                <div class="receipt-item" style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 0.5rem;">
+                    <span class="receipt-label" style="font-weight: 700;">Monthly Rent</span>
+                    <span class="receipt-value" style="color: var(--color-accent); font-weight: 800; font-size: 1.15rem;">
+                        {{ booking.price | currency }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Actions -->
+        <div class="success-actions">
+            <a href="{{ url_for('view_bookings') }}" class="btn btn-secondary" id="success-view-bookings-btn">View All Bookings</a>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

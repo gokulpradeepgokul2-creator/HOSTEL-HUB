@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ hostel.name }} Details - Hostel Booking Hub{% endblock %}
+
+{% block content %}
+<!-- Back Navigation -->
+<div style="margin-bottom: 2rem;">
+    <a href="{{ url_for('index') }}" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-weight: 600; font-size: 0.95rem;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+        </svg>
+        Back to Hostels
+    </a>
+</div>
+
+<!-- Main Detail Layout -->
+<section class="detail-layout">
+    <!-- Left Column: Details & Description -->
+    <div class="detail-info">
+        <div class="detail-gallery">
+            <img src="{{ url_for('static', filename='images/' ~ hostel.image) }}" alt="{{ hostel.name }}">
+        </div>
+        
+        <div class="detail-header-block">
+            <h1>{{ hostel.name }}</h1>
+            <div class="hostel-location" style="margin-bottom: 0;">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                </svg>
+                <span style="font-size: 1rem;">{{ hostel.location }}</span>
+            </div>
+        </div>
+        
+        <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.75rem;">About this Hostel</h2>
+            <p class="detail-desc">{{ hostel.description }}</p>
+        </div>
+        
+        <div class="detail-amenities-section">
+            <h3>Offered Amenities</h3>
+            <div class="amenities-grid">
+                {% for amenity in hostel.amenities %}
+                <div class="amenity-card">
+                    <span class="amenity-icon">
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M6.267 3.455a.75.75 0 00-.708.523L4.547 7H1.75a.75.75 0 000 1.5h3.04l1.081 3.512a.75.75 0 001.42 0l1.085-3.512h3.248l1.081 3.512a.75.75 0 001.42 0l1.085-3.512h2.99a.75.75 0 000-1.5h-3.238l-1.085-3.523a.75.75 0 00-.708-.523h-2.148a.75.75 0 00-.708.523L9.584 7H7.416L6.975 5.568a.75.75 0 00-.708-.523H6.267z" clip-rule="evenodd"/>
+                        </svg>
+                    </span>
+                    <span>{{ amenity }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Column: Sticky Booking Card -->
+    <div class="booking-sidebar">
+        <div class="sidebar-price">
+            {{ hostel.price | currency }} <span>/ month</span>
+        </div>
+        
+        <div class="sidebar-status">
+            {% if hostel.available_rooms > 0 %}
+                <div class="status-dot"></div>
+                <span style="color: var(--color-success)">Currently Available</span>
+            {% else %}
+                <div class="status-dot out"></div>
+                <span style="color: var(--color-danger)">Fully Booked</span>
+            {% endif %}
+        </div>
+        
+        <div class="sidebar-specs">
+            <div class="sidebar-spec">
+                <span class="label">Room Type:</span>
+                <span class="val">{{ hostel.room_type }}</span>
+            </div>
+            <div class="sidebar-spec">
+                <span class="label">Available Rooms:</span>
+                <span class="val">{{ hostel.available_rooms }}</span>
+            </div>
+            <div class="sidebar-spec">
+                <span class="label">Location:</span>
+                <span class="val" style="font-size: 0.85rem; text-align: right; max-width: 160px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+                    {{ hostel.location.split(',')[0] }}
+                </span>
+            </div>
+        </div>
+        
+        {% if hostel.available_rooms > 0 %}
+            <a href="{{ url_for('book_hostel', hostel_id=hostel.id) }}" class="btn btn-primary" id="sidebar-book-btn">Book This Hostel</a>
+        {% else %}
+            <button class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed; width: 100%;" disabled>Fully Booked</button>
+        {% endif %}
+        
+        <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 1rem;">
+            No immediate payment required. Secure your spot now!
+        </p>
+    </div>
+</section>
+{% endblock %}
